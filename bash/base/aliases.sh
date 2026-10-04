@@ -33,7 +33,8 @@ alias la='ls --color=auto -A'
 alias grep='grep --color=auto'
 alias reload="source ~/.bashrc"
 alias open="xdg-open"
-alias gs="git status"
+alias gs="git status -s"
+alias gss="git status"
 alias trash="gio trash"
 alias xclip="xclip -selection c"
 alias python="python3"
@@ -41,4 +42,11 @@ alias py="python3"
 
 function search {
 	lynx "https://lite.duckduckgo.com/lite/?q=${1?Must enter a query to search}"
+}
+
+
+function text() {
+    # Usage: text +11234567890 "Your message here"
+    adb shell service call isms 5 i32 0 s16 "com.android.mms" s16 "$1" s16 "null" s16 "'$2'" s16 "null" s16 "null"
+    echo "[+] Message sent to $1"
 }
