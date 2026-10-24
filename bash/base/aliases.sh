@@ -10,7 +10,7 @@ function msg {
 }
 
 function activate {
-  for d in env venv
+  for d in env venv .venv
   do
     local path="${d}/bin/activate"
     if [[ -f "${path}" ]]
@@ -49,4 +49,19 @@ function text() {
     # Usage: text +11234567890 "Your message here"
     adb shell service call isms 5 i32 0 s16 "com.android.mms" s16 "$1" s16 "null" s16 "'$2'" s16 "null" s16 "null"
     echo "[+] Message sent to $1"
+}
+
+
+# General Podman/Systemd shortcuts
+alias k="podman"
+alias k-logs="journalctl --user -f -u"         # e.g., k-logs healthchecks
+alias k-sys-logs="sudo journalctl -f -u"       # e.g., k-sys-logs btrbk.service
+alias k-ps="podman ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'"
+
+# Quick-status helper function
+kl() {
+    echo "=== ACTIVE USER SERVICES ==="
+    systemctl --user list-units "healthchecks*" --no-pager
+    echo -e "\n=== CONTAINER STATUS ==="
+    podman ps --format "table {{.Names}}\t{{.Status}}\t{{.Image}}"
 }
