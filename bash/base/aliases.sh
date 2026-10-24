@@ -51,17 +51,40 @@ function text() {
     echo "[+] Message sent to $1"
 }
 
+# ==============================================================================
+# K8s-Inspired Podman & Systemd Aliases
+# ==============================================================================
 
-# General Podman/Systemd shortcuts
+# Quick Podman shorthand
 alias k="podman"
-alias k-logs="journalctl --user -f -u"         # e.g., k-logs healthchecks
-alias k-sys-logs="sudo journalctl -f -u"       # e.g., k-sys-logs btrbk.service
 alias k-ps="podman ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'"
+alias k-images="podman images"
 
-# Quick-status helper function
-kl() {
-    echo "=== ACTIVE USER SERVICES ==="
-    systemctl --user list-units "healthchecks*" --no-pager
-    echo -e "\n=== CONTAINER STATUS ==="
-    podman ps --format "table {{.Names}}\t{{.Status}}\t{{.Image}}"
+# Stream logs instantly (User-level containers like healthchecks)
+# Usage: k-logs healthchecks
+alias k-logs="journalctl --user -f -u"
+
+# Stream system-level logs (like btrbk or ufw)
+# Usage: k-sys-logs btrbk.service
+alias k-sys-logs="sudo journalctl -f -u"
+
+# Quick service lifecycle management (user scope)
+alias k-start="systemctl --user start"
+alias k-stop="systemctl --user stop"
+alias k-restart="systemctl --user restart"
+alias k-reload="systemctl --user daemon-reload"
+
+# Combined Status Inspector Function
+# Usage: k-status healthchecks (or just k-status to see everything)
+k-status() {
+    local target="${1:-*}"
+    echo "===================================================================="
+    echo " SYSTEMD USER SERVICES ($target)"
+    echo "===================================================================="
+    systemctl --user list-units "*${target}*" --no-pager
+    
+    echo -e "\n===================================================================="
+    echo " PODMAN CONTAINERS ($target)"
+    echo "===================================================================="
+    podman ps -a --filter "name=${target}" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 }
