@@ -37,6 +37,12 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 exec --no-startup-id nm-applet
 
 # Use pactl to adjust volume in PulseAudio.
+# prefer to use with pipewire, installing the below:
+# apt install pipewire-audio-client-libraries pipewire-pulse pulseaudio-utils
+# and starting the service with:
+# systemctl --user enable --now pipewire pipewire-pulse
+# test with "pactl info" after
+
 set $refresh_i3status killall -SIGUSR1 i3status
 bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
 bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status

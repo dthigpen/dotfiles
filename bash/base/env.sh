@@ -18,3 +18,6 @@ HISTFILESIZE=2000000
 # add ~/.local/bin to path if not already there
 [[ ! -d "$HOME/.local/bin" ]] && mkdir -p "$HOME/.local/bin"
 [[ ":$PATH:" == *":${HOME}/.local/bin:"* ]] || export PATH="${PATH}:${HOME}/.local/bin"
+
+export PHONE_CLIP_FILE=~/syncthing/notes/phone_clipboard.txt
+export COMPUTER_CLIP_FILE=~/syncthing/notes/computer_clipboard.txt
