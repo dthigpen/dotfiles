@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # termux specific overrides
-export EDITOR='micro'
+
+# Editor: micro (used by git for commits, etc.)
+export GIT_EDITOR="micro"
+export EDITOR="micro"
 
 # FZF configs in TERMUX
 [[ $- == *i* ]] && source "$PREFIX/share/fzf/completion.bash" 2> /dev/null
