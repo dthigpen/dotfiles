@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-SCRIPT_DIR="$( cd -P "$( dirname "$(readlink -f "${BASH_SOURCE[0]}")" )" >/dev/null 2>&1 && pwd )"
+# Bash dotfiles installer
 
-CONFIG_DIR=~/
-# all files that start with .  e.g. .bashrc, .bash_profile 
-for f in ${SCRIPT_DIR}/.*
-do
-	filename="$(basename "${f}")"
-	ln -s "${f}" "${CONFIG_DIR}/${filename}" 
-done
+source "$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." >/dev/null 2>&1 && pwd)/lib/common.sh"
+
+CONFIG_DIR="$HOME"
+TARGETS=(".bashrc" ".bash_profile.sh")
+
+link_files_into "$CONFIG_DIR" "${TARGETS[@]}"

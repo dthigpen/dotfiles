@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-SCRIPT_DIR="$( cd -P "$( dirname "$(readlink -f "${BASH_SOURCE[0]}")" )" >/dev/null 2>&1 && pwd )"
+# micro dotfiles installer
 
-CONFIG_DIR=~/.config/micro
-mkdir -p "${CONFIG_DIR}"
-for filename in settings.json bindings.json
-do
-	ln -s "${SCRIPT_DIR}/${filename}" "${CONFIG_DIR}/${filename}" 
-done
+source "$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." >/dev/null 2>&1 && pwd)/lib/common.sh"
+
+CONFIG_DIR="$HOME/.config/micro"
+TARGETS=("settings.json" "bindings.json")
+
+link_files_into "$CONFIG_DIR" "${TARGETS[@]}"

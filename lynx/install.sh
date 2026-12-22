@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-SCRIPT_DIR="$( cd -P "$( dirname "$(readlink -f "${BASH_SOURCE[0]}")" )" >/dev/null 2>&1 && pwd )"
+# lynx dotfiles installer
 
-CONFIG_DIR=~/
-for filename in .lynxrc
-do
-	ln -s "${SCRIPT_DIR}/${filename}" "${CONFIG_DIR}/${filename}" 
-done
+source "$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." >/dev/null 2>&1 && pwd)/lib/common.sh"
+
+SRC="${SCRIPT_DIR}/.lynxrc"
+TARGET="$HOME/.lynxrc"
+
+link_file "$SRC" "$TARGET"

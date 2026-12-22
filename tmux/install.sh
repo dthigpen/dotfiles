@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-SCRIPT_DIR="$( cd -P "$( dirname "$(readlink -f "${BASH_SOURCE[0]}")" )" >/dev/null 2>&1 && pwd )"
+# Tmux dotfiles installer
 
-CONFIG_DIR=~/
-for filename in .tmux.conf
-do
-	ln -s "${SCRIPT_DIR}/${filename}" "${CONFIG_DIR}/${filename}" 
-done
+source "$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." >/dev/null 2>&1 && pwd)/lib/common.sh"
+
+CONFIG_DIR="$HOME"
+TARGETS=(".tmux.conf")
+
+link_files_into "$CONFIG_DIR" "${TARGETS[@]}"
