@@ -1,0 +1,29 @@
+{
+    "defaultModel": "moonshotai/kimi-k2.7-code",
+    "defaultProvider": "openrouter",
+    "lastChangelogVersion": "1.10.0",
+    "packages": [
+        "npm:pi-permission-layers"
+    ],
+    "permissionConfig": {
+        "defaultLevel": "minimal",
+        "mode": "ask",
+        "overrides": {
+            "dangerous": [
+                "rm -rf *",
+                "sudo *",
+                "su *",
+                "curl *",
+                "wget *",
+                "scp *",
+                "rsync *",
+                "ssh *",
+                "nc *",
+                "chmod *",
+                "chown *",
+                "git push --force*",
+                "git reset --hard*"
+            ]
+        }
+    }
+}
